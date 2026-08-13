@@ -5,38 +5,60 @@ require_once dirname (__DIR__)."/model/periodeModel.php";
 require_once dirname (__DIR__)."/model/evaluationModel.php";
 require_once dirname (__DIR__)."/model/matiereClasseModel.php";
 
-function afficherForm() : void {
+function validerFilter() : void {
 
     $classes=getAllClasse();
     $matieres=getAllMatiere();
     $periodes=getAllPeriode();
 
-    require_once dirname(__DIR__)."/view/saisie-des-notes.html.php";
-}
 
+    $evaluations = []; 
+    $message_info = null;
 
-function validerFilter() : void {
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    if($_SERVER["REQUEST_METHOD"]==="POST"){
+        $classe_id  = (int)($_POST['classe'] ?? 0);
 
-        $classe_id=$_POST['classe'];
+        $matiere_id = (int)($_POST['matiere'] ?? 0);
+        $id_periode = (int)($_POST['periode'] ?? 0);
 
+     
 
-        $matiere_id=$_POST['matiere'];
-        $periode_id=$_POST['periode'];
+        if ($classe_id === 0 || $matiere_id === 0 || $id_periode === 0) {
+            $message_info = "Erreur de sélection dans les filtres.";
 
-        $matiereClasse_id = getMatiereClasse( $id_classe,  $id_matiere);
+     
+            
 
-        $evaluations=getNotesTableau( $id_classe,  $matiereClasse_id,  $id_periode);
+             header("Location: http://localhost:9000/afficher/Form");
+            exit();
+     
+        } else {
 
-       
+        $matiereClasse = getMatiereClasse($classe_id, $matiere_id);
+     
+            if (!$matiereClasse) {
+      
+                $message_info = "Cette matière n'est pas enseignée dans cette classe.";
+
+            } else {
+
+                $id_matiere_classe = $matiereClasse[0]['id'];
+        
+                $evaluations = getNotesTableau($classe_id, $id_matiere_classe, $id_periode);
+
+              require_once dirname(__DIR__)."/view/saisie-des-notes.html.php";
+
+            
+            }
+        }
     }
-    header("Location: http://localhost:9000/afficher/Form");
+
+
 }
 
 
 function enregistreNotes() : void {
-   header("Location: http://localhost:9000/afficher/Form");
-    exit(); 
+
 
 }

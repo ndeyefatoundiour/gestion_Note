@@ -9,10 +9,6 @@ $routes = [
         'controller' => 'authController',
         'action' => 'login'
     ],
-    '/afficher/Form' => [
-        'controller' => 'notesController',
-        'action' => 'afficherForm'
-    ],
     '/valider/Filter' => [
          'controller' => 'notesController',
         'action' => 'validerFilter'

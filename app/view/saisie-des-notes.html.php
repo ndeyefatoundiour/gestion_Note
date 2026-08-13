@@ -1,3 +1,10 @@
+<?php
+
+$evaluations=$evaluations??[];
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -218,11 +225,10 @@
                     </tr>
                 </thead>
                 <tbody id="tbody">
-                  <?php  $evaluations=$evaluations??[];
-                  foreach ($evaluations as $evaluation) : ?>
+                  <?php foreach ($evaluations as $evaluation) : ?>
                      <td class="px-5 py-3.5 border-b border-[#EDEDE9] align-middle">
                         <div class="flex items-center gap-3">
-                            <span class="text-[#8A8F8A] font-semibold text-[14px] w-[18px]"></span>
+                            <span class="text-[#8A8F8A] font-semibold text-[14px] w-[18px]"><?php echo $evaluations[0]['eleve_id']?></span>
                             <div class="w-9 h-9 rounded-full bg-[#E7F3EB] text-[#20503A] font-extrabold text-[12.5px] flex items-center justify-center flex-shrink-0"></div>
                             <div>
                                 <div class="font-bold text-[14.5px] text-[#151915]"></div>

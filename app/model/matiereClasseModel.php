@@ -11,8 +11,8 @@ function getMatiereClasse(int $id_classe, int $id_matiere) {
         ";
 
     $result = executeQuery($pdo,$sql, [
-        ':id_classe_selectionnee'  => $id_classe,
-        ':id_matiere_selectionnee' => $id_matiere
+        ':id_classe'  => $id_classe,
+        ':id_matiere' => $id_matiere
     ], false);
 
     $pdo=null;
