@@ -203,9 +203,9 @@ $evaluations=$evaluations??[];
             <div class="hidden md:block w-px self-stretch bg-[#E6E6E1]"></div>
 
             <div class="flex flex-col gap-1.5 pb-0.5">
-                <div class="text-[13px] text-[#5B6560] font-semibold">Moyenne de classe</div>
+                <div class="text-[13px] text-[#5B6560] font-semibold"></div>
                 <div class="text-[30px] font-extrabold text-[#2E6B4E]">
-                    <span id="classAvg">14.00</span><span class="text-[15px] font-bold text-[#8A8F8A]">/20</span>
+                    <span id="classAvg"></span><span class="text-[15px] font-bold text-[#8A8F8A]"></span>
                 </div>
             </div>
         </div>
